@@ -145,11 +145,53 @@ Go to [https://agents-playground.livekit.io](https://agents-playground.livekit.i
 
 ---
 
+## Deploy to Railway (Cloud)
+
+Railway runs the agent as a persistent background worker connected to LiveKit Cloud — no HTTP port needed.
+
+### Steps
+
+1. **Push your repo to GitHub** (already done if you followed the setup above).
+
+2. Go to [railway.app](https://railway.app) and sign in with GitHub.
+
+3. Click **New Project → Deploy from GitHub repo** → select `revrag-voice-agent`.
+
+4. Railway detects the `Dockerfile` automatically and builds the image.
+   > During the build, `python agent.py download-files` pre-fetches the Silero VAD model into the image.
+
+5. In the service panel → **Variables** tab, add all 9 environment variables (same values as your local `.env`):
+
+   | Variable | Value |
+   |---|---|
+   | `LIVEKIT_URL` | `wss://your-project.livekit.cloud` |
+   | `LIVEKIT_API_KEY` | your key |
+   | `LIVEKIT_API_SECRET` | your secret |
+   | `AZURE_OPENAI_ENDPOINT` | your endpoint |
+   | `AZURE_OPENAI_API_KEY` | your key |
+   | `AZURE_OPENAI_DEPLOYMENT` | `model-router` |
+   | `AZURE_OPENAI_API_VERSION` | `2025-01-01-preview` |
+   | `AZURE_SPEECH_KEY` | your key |
+   | `AZURE_SPEECH_REGION` | `eastus2` |
+
+6. Click **Deploy**. Railway builds the Docker image and starts the agent.
+
+7. Check the **Logs** tab — you should see:
+   ```
+   Starting worker...  connected to wss://your-project.livekit.cloud
+   ```
+
+> **Note**: Railway may warn "No port detected" — that is expected. This agent connects *outbound* to LiveKit and does not expose any HTTP port.
+
+---
+
 ## Project Structure
 
 ```
 revrag-voice-agent/
 ├── agent.py           # All agent logic
+├── Dockerfile         # Container image for cloud deployment
+├── .dockerignore
 ├── requirements.txt   # Python dependencies
 ├── .env.example       # Environment variable template
 ├── .gitignore
