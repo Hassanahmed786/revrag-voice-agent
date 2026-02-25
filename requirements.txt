@@ -1,0 +1,10 @@
+# LiveKit Agents framework (1.x)
+livekit-agents>=1.0.0
+
+# LiveKit plugins
+livekit-plugins-openai>=1.0.0        # LLM via Azure OpenAI
+livekit-plugins-azure>=1.0.0         # STT + TTS via Azure Speech Services
+livekit-plugins-silero>=1.0.0        # VAD (Voice Activity Detection)
+
+# Utility
+python-dotenv>=1.0.0                 # Load .env file
